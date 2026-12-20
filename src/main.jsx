@@ -90,13 +90,14 @@ function CurrentProject() {
       <div className="current-project-copy">
         <div className="current-project-label">OUR CURRENT PROJECT</div>
         <div className="project-details" key={project.name}>
-        <h2 id="current-project-title"><a className="current-title-link" href={`#/current/${ongoingProjects[projectIndex].slug}`}>{project.name}</a> <span>BY HARBLE</span></h2>
+        <a className="current-project-info-link" href={`#/current/${ongoingProjects[projectIndex].slug}`}>
+        <h2 id="current-project-title">{project.name} <span>BY HARBLE</span></h2>
         <p>{project.description}</p>
         <div className="current-project-features">
           {project.features.map(([icon, label]) => <div key={label}><span aria-hidden="true">{icon}</span>{label}</div>)}
         </div>
+        </a>
         <div className="current-project-actions">
-          <a className="project-view" href={`#/current/${ongoingProjects[projectIndex].slug}`}>View Project <Arrow /></a>
           <a className="project-enquire" href={`${site}/contact-us/`}>Enquire Now <Arrow /></a>
           <a className="project-whatsapp" href="https://wa.me/918682856238" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
         </div>
