@@ -1,0 +1,74 @@
+import { useEffect, useRef, useState } from 'react';
+import { projectImage } from './projectDetails';
+
+function DetailSlider({ project, images, label, onOpen }) {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const count = images.length;
+  const move = step => setIndex(i => (i + step + count) % count);
+  useEffect(() => {
+    if (paused || count < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = window.setInterval(() => setIndex(i => (i + 1) % count), 4500);
+    return () => window.clearInterval(timer);
+  }, [paused, count, index]);
+  return <div className="detail-slider" aria-label={label} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
+    onFocus={event => { if (!event.currentTarget.contains(event.relatedTarget)) setPaused(true); }}
+    onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false); }}>
+    <div className="detail-slide-images">
+      {images.map((image, i) => <img key={image} className={i === index ? 'visible' : ''} src={projectImage(project, image)} alt={i === index ? label + ' ' + (i + 1) : ''} aria-hidden={i !== index} />)}
+      <button className="slide-enlarge" type="button" aria-label={'Enlarge ' + label} onClick={() => onOpen(images[index])} />
+    </div>
+    <div className="detail-slide-controls">
+      <button type="button" onClick={() => move(-1)} aria-label={'Previous ' + label}>‹</button>
+      <div className="slide-indicators">{images.map((image, i) => <button type="button" key={image} className={i === index ? 'selected' : ''} onClick={() => setIndex(i)} aria-label={'Show ' + label + ' ' + (i + 1)} aria-pressed={i === index} />)}</div>
+      <button type="button" onClick={() => move(1)} aria-label={'Next ' + label}>›</button>
+    </div>
+  </div>;
+}
+
+export default function ProjectDetail({ project, contactUrl }) {
+  const [zoom, setZoom] = useState(0);
+  const dialog = useRef(null);
+  function openImage(index) {
+    setZoom(index);
+    dialog.current?.showModal();
+  }
+  return <main className="detail-page">
+    <div className="detail-container">
+      <nav className="breadcrumbs" aria-label="Breadcrumb">
+        <a href="#/">Home</a><span>›</span>{project.kind === 'current' ? <span>Current Projects</span> : <a href="#/projects">Our Projects</a>}<span>›</span><span>{project.name}</span>
+      </nav>
+      <section className="detail-intro">
+        <div className="detail-copy">
+          <div className="detail-eyebrow">RESIDENTIAL APARTMENTS</div>
+          <h1>{project.name}</h1>
+          <p className="detail-location">⌖ {project.location}, Chennai</p>
+          <p className="detail-description">{project.description}</p>
+          <div className="detail-facts">{project.facts.map(fact => <span key={fact}>{fact}</span>)}</div>
+        </div>
+        <DetailSlider project={project} images={project.photos} label="Project photo" onOpen={openImage} />
+      </section>
+      <div className="detail-columns">
+        <section>
+          <h2>Project Highlights</h2>
+          <ul className="detail-highlights">{project.highlights.map(item => <li key={item}>{item}</li>)}</ul>
+        </section>
+        <section>
+          <h2>{project.plans.length ? 'Floor Plans' : 'Building Elevations'}</h2>
+          <DetailSlider project={project} images={project.plans.length ? project.plans : project.photos} label={project.plans.length ? 'Floor plan' : 'Building elevation'} onOpen={openImage} />
+        </section>
+        <section>
+          <h2>Pricing</h2>
+          <div className="detail-pricing"><strong>{project.name}</strong><p>Contact our team for pricing and availability.</p></div>
+          <h2>Location &amp; Connectivity</h2>
+          <p>Located in {project.location}, Chennai.</p>
+          <a className="detail-enquire" href={contactUrl}>Enquire Now →</a>
+        </section>
+      </div>
+    </div>
+    <dialog ref={dialog} className="image-dialog" onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}>
+      <button type="button" onClick={() => dialog.current.close()} aria-label="Close image">×</button>
+      <img src={projectImage(project, zoom)} alt={project.name + ' enlarged view'} />
+    </dialog>
+  </main>;
+}
