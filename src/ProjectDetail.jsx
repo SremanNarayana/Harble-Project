@@ -11,12 +11,12 @@ function DetailSlider({ project, images, label, onOpen }) {
     const timer = window.setInterval(() => setIndex(i => (i + 1) % count), 4500);
     return () => window.clearInterval(timer);
   }, [paused, count, index]);
-  return <div className="detail-slider" aria-label={label} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
+  return <div className={`detail-slider ${label === 'Floor plan' ? 'floor-plan-slider' : ''}`} aria-label={label} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
     onFocus={event => { if (!event.currentTarget.contains(event.relatedTarget)) setPaused(true); }}
     onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false); }}>
     <div className="detail-slide-images">
       {images.map((image, i) => <img key={image} className={i === index ? 'visible' : ''} src={projectImage(project, image)} alt={i === index ? label + ' ' + (i + 1) : ''} aria-hidden={i !== index} />)}
-      <button className="slide-enlarge" type="button" aria-label={'Enlarge ' + label} onClick={() => onOpen(images[index])} />
+      <button className="slide-enlarge" type="button" aria-label={'Enlarge ' + label} onClick={() => onOpen(images, index, label)} />
     </div>
     <div className="detail-slide-controls">
       <button type="button" onClick={() => move(-1)} aria-label={'Previous ' + label}>‹</button>
@@ -27,11 +27,17 @@ function DetailSlider({ project, images, label, onOpen }) {
 }
 
 export default function ProjectDetail({ project, contactUrl }) {
-  const [zoom, setZoom] = useState(0);
+  const [zoom, setZoom] = useState({ images: [], index: 0, label: '' });
   const dialog = useRef(null);
-  function openImage(index) {
-    setZoom(index);
+  function openImage(images, index, label) {
+    setZoom({ images, index, label });
     dialog.current?.showModal();
+  }
+  function moveZoom(step) {
+    setZoom(current => ({
+      ...current,
+      index: (current.index + step + current.images.length) % current.images.length,
+    }));
   }
   return <main className="detail-page">
     <div className="detail-container">
@@ -66,9 +72,32 @@ export default function ProjectDetail({ project, contactUrl }) {
         </section>
       </div>
     </div>
-    <dialog ref={dialog} className="image-dialog" onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}>
-      <button type="button" onClick={() => dialog.current.close()} aria-label="Close image">×</button>
-      <img src={projectImage(project, zoom)} alt={project.name + ' enlarged view'} />
+    <dialog ref={dialog} className="image-dialog" aria-label="Enlarged project images"
+      onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}
+      onKeyDown={event => {
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          moveZoom(event.key === 'ArrowLeft' ? -1 : 1);
+        }
+      }}>
+      <div className="zoom-view">
+        <button className="zoom-close" type="button" onClick={() => dialog.current.close()} aria-label="Close image">×</button>
+        {zoom.images.length > 0 && <>
+          <img src={projectImage(project, zoom.images[zoom.index])} alt={project.name + ' ' + zoom.label + ' ' + (zoom.index + 1)} />
+          <div className="zoom-controls">
+          {zoom.images.length > 1 && <>
+            <button className="zoom-prev" type="button" onClick={() => moveZoom(-1)} aria-label="Previous image">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
+            </button>
+            <div className="zoom-count" aria-live="polite">{zoom.index + 1} / {zoom.images.length}</div>
+            <button className="zoom-next" type="button" onClick={() => moveZoom(1)} aria-label="Next image">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+            </button>
+          </>}
+          {zoom.images.length === 1 && <div className="zoom-count">1 / 1</div>}
+          </div>
+        </>}
+      </div>
     </dialog>
   </main>;
 }

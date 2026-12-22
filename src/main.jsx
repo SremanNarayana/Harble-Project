@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import './styles.css';
 import { completedProjects, ongoingProjects, projectImage } from './projectDetails';
 import ProjectDetail from './ProjectDetail';
+import ServiceDetail, { servicePages } from './ServiceDetail';
 
 const site = 'https://exquisite-lightyellow-chinchilla-13.hostingersite.com';
 
@@ -18,22 +19,38 @@ function BuildingIcon() {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18" /><path d="M5 21V7l7-4 7 4v14" /><path d="M9 21v-5h6v5" /><path d="M9 9h.01M15 9h.01M9 12h.01M15 12h.01" /></svg>;
 }
 
-function Header({ projectsActive }) {
+function Header({ projectsActive, servicesActive }) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(() => window.scrollY > 24);
+  useEffect(() => {
+    const updateScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    updateScroll();
+    return () => window.removeEventListener('scroll', updateScroll);
+  }, []);
+  useEffect(() => {
+    const closeOnEscape = event => { if (event.key === 'Escape') setOpen(false); };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, []);
   const nav = [
     ['Home', '/'], ['About Us', '/about-us-2/'], ['Our Projects', '/projects/'],
     ['Services', '/services/'], ['Joint Ventures', '/joint-ventures/'], ['Contact Us', '/contact-us/'],
   ];
-  return <header className="site-header">
+  return <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
     <div className="propleaf-header">
       <div className="header-inner">
         <a className="logo-box" href="#/" aria-label="Harble Constructor home">
           <img src={`${site}/wp-content/uploads/2026/12/cropped-logo.png`} alt="Harble Constructor" />
         </a>
         <div className="navigation-area">
-          <button className="mobile-toggle" type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}>{open ? '×' : '☰'}</button>
-          <nav className={`primary-navigation ${open ? 'menu-open' : ''}`} aria-label="Primary Menu">
-            <ul>{nav.map(([label, href], index) => <li key={label}><a className={(projectsActive ? index === 2 : index === 0) ? 'active' : ''} href={index === 0 ? '#/' : index === 2 ? '#/projects' : `${site}${href}`} onClick={() => setOpen(false)}>{label}</a></li>)}</ul>
+          <button className="mobile-toggle" type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="primary-menu" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
+              <path d={open ? 'M6 6l12 12M18 6L6 18' : 'M4 8h16M4 16h16'} />
+            </svg>
+          </button>
+          <nav id="primary-menu" className={`primary-navigation ${open ? 'menu-open' : ''}`} aria-label="Primary Menu">
+            <ul>{nav.map(([label, href], index) => <li key={label}><a className={(servicesActive ? index === 3 : projectsActive ? index === 2 : index === 0) ? 'active' : ''} aria-current={(servicesActive ? index === 3 : projectsActive ? index === 2 : index === 0) ? 'page' : undefined} href={index === 0 ? '#/' : index === 2 ? '#/projects' : index === 3 ? '#/services' : `${site}${href}`} onClick={() => setOpen(false)}>{label}</a></li>)}</ul>
           </nav>
         </div>
       </div>
@@ -48,66 +65,33 @@ function ContactStrip() {
   </section>;
 }
 
-const currentProjects = [
-  {
-    name: 'Yaazh', location: 'Paruthipattu',
-    description: 'YAAZH by HARBLE is an exclusive boutique residential development in Paruthipattu, featuring just 3 thoughtfully designed homes, one residence per floor for enhanced privacy and exclusivity. Located near Velammal Vidhyalaya and reputed schools, it offers premium living in a well-connected neighbourhood.',
-    features: [['⌂', '3 Exclusive Residences'], ['▤', 'One Residence Per Floor'], ['⌖', 'Paruthipattu'], ['◇', 'Well Connected']],
-    images: ['yaazh-6.jpg', 'yaazh-7.jpg', 'yaazh-1.jpg', 'yaazh-2.jpg'],
-  },
-  {
-    name: 'One Grande', location: 'Ayanambakkam',
-    description: 'Discover a more exclusive way of living at ONE GRANDE, an intimate residential address in Ayanambakkam. With a single residence on each floor across three levels, it brings together personal space, a connected neighbourhood and convenient access to Aachi Global School and other prominent educational institutions.',
-    features: [['⌂', '3 Exclusive Homes'], ['▤', 'One Home Per Floor'], ['⌖', 'Ayanambakkam'], ['◇', 'Close to Schools']],
-    images: ['one-grande-1.jpg', 'one-grande-2.jpg', 'one-grande-3.jpg'],
-  },
-];
-
-function ProjectGallery({ project }) {
+function CurrentProjectCard({ detail }) {
   const [imageIndex, setImageIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const count = project.images.length;
-  const move = (step) => setImageIndex(index => (index + step + count) % count);
+  const photos = detail.photos.map(index => projectImage(detail, index));
   useEffect(() => {
-    if (paused || count < 2) return;
-    const timer = window.setInterval(() => setImageIndex(index => (index + 1) % count), 4500);
+    if (paused || photos.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = window.setInterval(() => setImageIndex(index => (index + 1) % photos.length), 4500);
     return () => window.clearInterval(timer);
-  }, [paused, count, imageIndex]);
-  return <div className="project-gallery" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false); }}>
-    {project.images.map((image, index) => <img key={image} className={`current-project-image ${image === 'yaazh-1.jpg' || image === 'yaazh-2.jpg' ? 'floor-plan' : ''} ${index === imageIndex ? 'is-visible' : ''}`} src={`/images/${image}`} alt={index === imageIndex ? `${project.name} project view ${index + 1}` : ''} aria-hidden={index !== imageIndex} />)}
-    <button className="gallery-prev" type="button" onClick={() => move(-1)} aria-label="Previous picture"><span aria-hidden="true">‹</span></button>
-    <button className="gallery-next" type="button" onClick={() => move(1)} aria-label="Next picture"><span aria-hidden="true">›</span></button>
-    <div className="gallery-dots">{project.images.map((image, index) => <button key={image} type="button" className={index === imageIndex ? 'selected' : ''} aria-label={`Show picture ${index + 1}`} aria-pressed={index === imageIndex} onClick={() => setImageIndex(index)} />)}</div>
-  </div>;
+  }, [paused, photos.length]);
+  return <article className="current-project-card" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+    <a href={`#/current/${detail.slug}`} className="current-card-link">
+      {photos.map((src, index) => <img key={src} src={src} className={index === imageIndex ? 'visible' : ''} alt="" />)}
+      <div className="current-card-caption">
+        <span>{detail.location}, Chennai</span>
+        <h3>{detail.name} <Arrow /></h3>
+      </div>
+    </a>
+  </article>;
 }
 
 function CurrentProject() {
-  const [projectIndex, setProjectIndex] = useState(0);
-  const project = currentProjects[projectIndex];
-  const moveProject = (step) => setProjectIndex(index => (index + step + currentProjects.length) % currentProjects.length);
-  return <section className="current-project" aria-labelledby="current-project-title">
-    <div className="current-project-inner">
-      <div className="current-project-copy">
-        <div className="current-project-label">OUR CURRENT PROJECT</div>
-        <div className="project-details" key={project.name}>
-        <a className="current-project-info-link" href={`#/current/${ongoingProjects[projectIndex].slug}`}>
-        <h2 id="current-project-title">{project.name} <span>BY HARBLE</span></h2>
-        <p>{project.description}</p>
-        <div className="current-project-features">
-          {project.features.map(([icon, label]) => <div key={label}><span aria-hidden="true">{icon}</span>{label}</div>)}
-        </div>
-        </a>
-        <div className="current-project-actions">
-          <a className="project-enquire" href={`${site}/contact-us/`}>Enquire Now <Arrow /></a>
-          <a className="project-whatsapp" href="https://wa.me/918682856238" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
-        </div>
-        </div>
+  return <section className="current-project-cards" aria-labelledby="current-projects-heading">
+    <div className="current-cards-inner">
+      <div className="projects-heading"><h2 id="current-projects-heading">Our Current Projects</h2></div>
+      <div className="current-cards-grid">
+        {ongoingProjects.map(detail => <CurrentProjectCard key={detail.slug} detail={detail} />)}
       </div>
-      <ProjectGallery key={project.name} project={project} />
-    </div>
-    <div className="project-switcher" aria-label="Project navigation">
-      <button type="button" onClick={() => moveProject(-1)} aria-label="Previous project">←</button>
-      <button type="button" onClick={() => moveProject(1)} aria-label="Next project">→</button>
     </div>
   </section>;
 }
@@ -143,6 +127,36 @@ function ProjectsAndValues() {
   </>;
 }
 
+const services = [
+  { name: 'Pile Foundation', subtitle: 'Tractor Piling & Manual Piling', image: 'foundation.jpg', icon: 'foundation' },
+  { name: 'Project Management Consultancy (PMC)', subtitle: '', image: 'management.jpg', icon: 'management' },
+  { name: 'Interior Design', subtitle: 'Residential & Office Interiors', image: 'interior.jpg', icon: 'interior' },
+];
+
+function ServiceIcon({ type }) {
+  return <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {type === 'foundation' && <><path d="M3 28h26M6 28V16h5v12M13 28V5h6v23M21 28V11h5v17M15 9h2M15 13h2M15 17h2" /></>}
+    {type === 'management' && <><path d="M3 23h26v4H3zM6 23v-3a10 10 0 0 1 7-9M26 23v-3a10 10 0 0 0-7-9M13 18V8h6v10" /></>}
+    {type === 'interior' && <><path d="M7 19v-8a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v8M7 24v4M25 24v4M7 24h18a3 3 0 0 0 3-3v-4a3 3 0 0 0-6 0v3H10v-3a3 3 0 0 0-6 0v4a3 3 0 0 0 3 3z" /></>}
+  </svg>;
+}
+
+function Services() {
+  return <section className="home-services" aria-labelledby="services-heading">
+    <div className="services-inner">
+      <h2 id="services-heading">Our Services</h2>
+      <div className="services-grid">{services.map((service, index) => <a className="service-card" key={service.icon} href={`#/services/${servicePages[index].slug}`}>
+        <img src={`/images/services/${service.image}`} alt="" loading="lazy" />
+        <div className="service-caption">
+          <span className="service-icon"><ServiceIcon type={service.icon} /></span>
+          <div><h3>{service.name}</h3>{service.subtitle && <p>{service.subtitle}</p>}</div>
+          <span className="service-arrow" aria-hidden="true">→</span>
+        </div>
+      </a>)}</div>
+    </div>
+  </section>;
+}
+
 function Footer() {
   return <footer className="harble-footer"><div className="footer-container"><div className="footer-grid"><div><h3>About Harble Constructors</h3><p>Harble Constructors is a real estate development and construction company committed to creating thoughtfully designed residential spaces.</p><p>We focus on architectural excellence, superior construction quality and contemporary living.</p></div><div><h3>Quick Links</h3><ul><li><a href={`${site}/`}>Home</a></li><li><a href={`${site}/about-us/`}>About Us</a></li><li><a href={`${site}/services/`}>Our Services</a></li><li><a href={`${site}/projects/`}>Our Projects</a></li><li><a href={`${site}/contact-us/`}>Contact Us</a></li></ul></div><div><h3>Our Services</h3><ul>{['Residential Development', 'Architectural Design', 'Building Construction', 'Interior Detailing', 'Property Development'].map(item => <li key={item}><a href={`${site}/services/`}>{item}</a></li>)}</ul></div><div className="footer-contact"><h3>Contact Us</h3><p>Looking to build your dream home or explore a real estate development opportunity?</p><p>Get in touch with our team to discuss your requirements and take the next step.</p><a className="footer-cta" href={`${site}/contact-us/`}>Get In Touch</a></div></div><div className="footer-bottom"><p>© 2026 Harble Constructor. All Rights Reserved.</p></div></div></footer>;
 }
@@ -157,11 +171,15 @@ function App() {
   const project = completedProjects.find(item => route === `#/projects/${item.slug}`)
     || ongoingProjects.find(item => route === `#/current/${item.slug}`);
   const projectsPage = route === '#/projects';
-  return <><Header projectsActive={!!project || projectsPage} />
+  const service = servicePages.find(item => route === `#/services/${item.slug}`);
+  const servicesPage = route === '#/services';
+  return <><Header projectsActive={!!project || projectsPage} servicesActive={!!service || servicesPage} />
     {project ? <ProjectDetail key={project.slug} project={project} contactUrl={`${site}/contact-us/`} />
+      : service ? <ServiceDetail key={service.slug} service={service} contactUrl={`${site}/contact-us/`} />
+      : servicesPage ? <main className="projects-page"><Services /></main>
       : projectsPage ? <main className="projects-page"><ProjectsAndValues /></main>
-      : <main><section className="hero"><video autoPlay muted playsInline src={`${site}/wp-content/uploads/2026/12/vidssave.com-Skyscraper-Building-City-Urban-4K-Free-HD-Stock-Footage-No-Copyright-Skyscraper-Building-sky-720P.mp4`} /></section><CurrentProject /><ProjectsAndValues /></main>}
-    {!project && <Footer />}</>;
+      : <main><section className="hero"><video autoPlay muted playsInline src={`${site}/wp-content/uploads/2026/12/vidssave.com-Skyscraper-Building-City-Urban-4K-Free-HD-Stock-Footage-No-Copyright-Skyscryscraper-Building-sky-720P.mp4`} /></section><CurrentProject /><ProjectsAndValues /><Services /></main>}
+    {!project && !service && <Footer />}</>;
 }
 
 createRoot(document.getElementById('root')).render(<App />);
