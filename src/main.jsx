@@ -34,9 +34,10 @@ function Header({ projectsActive, servicesActive }) {
     return () => window.removeEventListener('keydown', closeOnEscape);
   }, []);
   const nav = [
-    ['Home', '/'], ['About Us', '/about-us-2/'], ['Our Projects', '/projects/'],
-    ['Services', '/services/'], ['Joint Ventures', '/joint-ventures/'], ['Contact Us', '/contact-us/'],
+    ['Home', '#/'], ['Projects', '#/projects'], ['Services', '#/services'],
+    ['Joint Ventures', `${site}/joint-ventures/`], ['About Us', `${site}/about-us-2/`], ['Contact Us', `${site}/contact-us/`],
   ];
+  const activeLabel = servicesActive ? 'Services' : projectsActive ? 'Projects' : 'Home';
   return <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
     <div className="propleaf-header">
       <div className="header-inner">
@@ -50,7 +51,7 @@ function Header({ projectsActive, servicesActive }) {
             </svg>
           </button>
           <nav id="primary-menu" className={`primary-navigation ${open ? 'menu-open' : ''}`} aria-label="Primary Menu">
-            <ul>{nav.map(([label, href], index) => <li key={label}><a className={(servicesActive ? index === 3 : projectsActive ? index === 2 : index === 0) ? 'active' : ''} aria-current={(servicesActive ? index === 3 : projectsActive ? index === 2 : index === 0) ? 'page' : undefined} href={index === 0 ? '#/' : index === 2 ? '#/projects' : index === 3 ? '#/services' : `${site}${href}`} onClick={() => setOpen(false)}>{label}</a></li>)}</ul>
+            <ul>{nav.map(([label, href]) => <li key={label}><a className={label === activeLabel ? 'active' : ''} aria-current={label === activeLabel ? 'page' : undefined} href={href} onClick={() => setOpen(false)}>{label}</a></li>)}</ul>
           </nav>
         </div>
       </div>
@@ -88,7 +89,7 @@ function CurrentProjectCard({ detail }) {
 function CurrentProject() {
   return <section className="current-project-cards" aria-labelledby="current-projects-heading">
     <div className="current-cards-inner">
-      <div className="projects-heading"><h2 id="current-projects-heading">Our Current Projects</h2></div>
+      <div className="projects-heading"><h2 id="current-projects-heading">Ongoing Projects</h2></div>
       <div className="current-cards-grid">
         {ongoingProjects.map(detail => <CurrentProjectCard key={detail.slug} detail={detail} />)}
       </div>
@@ -113,7 +114,7 @@ function ProjectsAndValues() {
   return <>
     <section className="projects" aria-labelledby="projects-title">
       <div className="projects-heading">
-        <h2 id="projects-title">Our Projects</h2>
+        <h2 id="projects-title">Completed Projects</h2>
       </div>
       <div className="project-grid">
         {completedProjects.map(project => <article className="project" key={project.slug}>
@@ -158,7 +159,7 @@ function Services() {
 }
 
 function Footer() {
-  return <footer className="harble-footer"><div className="footer-container"><div className="footer-grid"><div><h3>About Harble Constructors</h3><p>Harble Constructors is a real estate development and construction company committed to creating thoughtfully designed residential spaces.</p><p>We focus on architectural excellence, superior construction quality and contemporary living.</p></div><div><h3>Quick Links</h3><ul><li><a href={`${site}/`}>Home</a></li><li><a href={`${site}/about-us/`}>About Us</a></li><li><a href={`${site}/services/`}>Our Services</a></li><li><a href={`${site}/projects/`}>Our Projects</a></li><li><a href={`${site}/contact-us/`}>Contact Us</a></li></ul></div><div><h3>Our Services</h3><ul>{['Residential Development', 'Architectural Design', 'Building Construction', 'Interior Detailing', 'Property Development'].map(item => <li key={item}><a href={`${site}/services/`}>{item}</a></li>)}</ul></div><div className="footer-contact"><h3>Contact Us</h3><p>Looking to build your dream home or explore a real estate development opportunity?</p><p>Get in touch with our team to discuss your requirements and take the next step.</p><a className="footer-cta" href={`${site}/contact-us/`}>Get In Touch</a></div></div><div className="footer-bottom"><p>© 2026 Harble Constructor. All Rights Reserved.</p></div></div></footer>;
+  return <footer className="harble-footer"><div className="footer-container"><div className="footer-grid"><div><h3>About Harble Constructors</h3><p>Harble Constructors is a real estate development and construction company committed to creating thoughtfully designed residential spaces.</p><p>We focus on architectural excellence, superior construction quality and contemporary living.</p></div><div><h3>Quick Links</h3><ul><li><a href={`${site}/`}>Home</a></li><li><a href={`${site}/about-us/`}>About Us</a></li><li><a href={`${site}/services/`}>Our Services</a></li><li><a href="#/projects">Completed Projects</a></li><li><a href={`${site}/contact-us/`}>Contact Us</a></li></ul></div><div><h3>Our Services</h3><ul>{['Residential Development', 'Architectural Design', 'Building Construction', 'Interior Detailing', 'Property Development'].map(item => <li key={item}><a href={`${site}/services/`}>{item}</a></li>)}</ul></div><div className="footer-contact"><h3>Contact Us</h3><p>Looking to build your dream home or explore a real estate development opportunity?</p><p>Get in touch with our team to discuss your requirements and take the next step.</p><a className="footer-cta" href={`${site}/contact-us/`}>Get In Touch</a></div></div><div className="footer-bottom"><p>© 2026 Harble Constructor. All Rights Reserved.</p></div></div></footer>;
 }
 
 function App() {

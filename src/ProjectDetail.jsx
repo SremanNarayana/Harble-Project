@@ -42,7 +42,7 @@ export default function ProjectDetail({ project, contactUrl }) {
   return <main className="detail-page">
     <div className="detail-container">
       <nav className="breadcrumbs" aria-label="Breadcrumb">
-        <a href="#/">Home</a><span>›</span>{project.kind === 'current' ? <span>Current Projects</span> : <a href="#/projects">Our Projects</a>}<span>›</span><span>{project.name}</span>
+        <a href="#/">Home</a><span>›</span>{project.kind === 'current' ? <span>Ongoing Projects</span> : <a href="#/projects">Completed Projects</a>}<span>›</span><span>{project.name}</span>
       </nav>
       <section className="detail-intro">
         <div className="detail-copy">
@@ -65,7 +65,11 @@ export default function ProjectDetail({ project, contactUrl }) {
         </section>
         <section>
           <h2>Pricing</h2>
-          <div className="detail-pricing"><strong>{project.name}</strong><p>Contact our team for pricing and availability.</p></div>
+          <div className="detail-pricing"><strong>{project.name}</strong>
+            {project.kind === 'current'
+              ? <p>Contact our team for pricing and availability.</p>
+              : <p className="sold-out-label">Sold Out</p>}
+          </div>
           <h2>Location &amp; Connectivity</h2>
           <p>Located in {project.location}, Chennai.</p>
           <a className="detail-enquire" href={contactUrl}>Enquire Now →</a>
