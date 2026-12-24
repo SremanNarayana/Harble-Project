@@ -270,7 +270,7 @@ function App() {
       : contactPage ? <ContactPage />
       : servicesPage ? <main className="projects-page"><Services /></main>
       : projectsPage ? <main className="projects-page"><ProjectsAndValues /></main>
-      : <main><HomeHero /><CurrentProject /><ProjectsAndValues /><Services /></main>}
+      : <main><HomeHero /><ProjectsAndValues /><Services /></main>}
     {!project && !service && <Footer />}</>;
 }
 
