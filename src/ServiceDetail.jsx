@@ -17,7 +17,7 @@ export const servicePages = [
     cta: 'Get a Pile Foundation Consultation', ctaText: 'Discuss your project needs with our team.',
   },
   {
-    slug: 'project-management', name: 'Project Management Consultancy (PMC)', image: 'planning.jpg', icon: 'management',
+    slug: 'project-management', name: 'Project Management Consultancy', image: 'planning.jpg', icon: 'management',
     subtitle: 'End-to-End Project Delivery, On Time & On Budget',
     description: 'We provide Project Management Consultancy for residential, commercial and industrial projects, supporting quality, cost control and timely completion.',
     offeringsTitle: 'Our PMC Services',
@@ -56,7 +56,7 @@ export default function ServiceDetail({ service, contactUrl }) {
       <section className="service-detail-hero">
         <div>
           <div className="detail-eyebrow">OUR SERVICE</div>
-          <h1>{service.name}</h1>
+          <h1 className={service.slug === 'project-management' ? 'service-management-title' : undefined}>{service.slug === 'project-management' ? <>Project Management<br />Consultancy</> : service.name}</h1>
           <h2>{service.subtitle}</h2>
           <p>{service.description}</p>
           {service.slug === 'pile-foundation' && <div className="justdial-banner" aria-label="Best Rated Service from Justdial">

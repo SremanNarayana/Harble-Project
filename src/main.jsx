@@ -19,7 +19,7 @@ function BuildingIcon() {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18" /><path d="M5 21V7l7-4 7 4v14" /><path d="M9 21v-5h6v5" /><path d="M9 9h.01M15 9h.01M9 12h.01M15 12h.01" /></svg>;
 }
 
-function Header({ projectsActive, servicesActive }) {
+function Header({ projectsActive, servicesActive, activePage }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(() => window.scrollY > 24);
   useEffect(() => {
@@ -35,9 +35,9 @@ function Header({ projectsActive, servicesActive }) {
   }, []);
   const nav = [
     ['Home', '#/'], ['Projects', '#/projects'], ['Services', '#/services'],
-    ['Joint Ventures', `${site}/joint-ventures/`], ['About Us', `${site}/about-us-2/`], ['Contact Us', `${site}/contact-us/`],
+    ['Joint Ventures', '#/joint-ventures'], ['About Us', '#/about-us'], ['Contact Us', '#/contact-us'],
   ];
-  const activeLabel = servicesActive ? 'Services' : projectsActive ? 'Projects' : 'Home';
+  const activeLabel = activePage || (servicesActive ? 'Services' : projectsActive ? 'Projects' : 'Home');
   return <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
     <div className="propleaf-header">
       <div className="header-inner">
@@ -63,6 +63,31 @@ function ContactStrip() {
   return <section className="contact-strip">
     <div className="contact-number"><span className="phone" aria-hidden="true">☎</span><a href="tel:+918682856238">+91 86828 56238</a></div>
     <div className="contact-copy"><p>Looking for a reliable construction partner for your next project? Harble Constructors is here to help turn your ideas into reality. Whether you are planning a new construction project or need expert guidance, our team is ready to assist you.</p><a className="contact-button" href={`${site}/contact-us/`}>CONTACT US NOW <Arrow /></a></div>
+  </section>;
+}
+
+function HomeHero() {
+  const slides = [
+    { src: '/images/yaazh-banner.jpg', alt: 'Yaazh premium residences by Harble Constructors', href: '#/current/yaazh' },
+    { src: '/images/harble-banner.jpg', alt: 'Harble Constructors developing landmarks for modern living', href: '#/projects' },
+  ];
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = window.setInterval(() => setActive(index => (index + 1) % slides.length), 6000);
+    return () => window.clearInterval(timer);
+  }, [paused]);
+
+  return <section className="hero hero-slider" aria-label="Featured projects" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+    {slides.map((slide, index) => <a key={slide.src} className={`hero-slide ${index === active ? 'is-active' : ''}`} href={slide.href} aria-label={`Explore ${index === 0 ? 'Yaazh' : 'Harble projects'}`} aria-hidden={index !== active} tabIndex={index === active ? 0 : -1}><img src={slide.src} alt={slide.alt} /></a>) }
+    <div className="hero-shade" aria-hidden="true" />
+    <div className="hero-controls">
+      <button className="hero-arrow" type="button" aria-label="Previous banner" onClick={() => setActive(index => (index + slides.length - 1) % slides.length)}>‹</button>
+      <div className="hero-dots" aria-label="Choose banner">{slides.map((slide, index) => <button key={slide.src} type="button" className={`hero-dot ${index === active ? 'is-active' : ''}`} aria-label={`Show banner ${index + 1}`} aria-pressed={index === active} onClick={() => setActive(index)} />)}</div>
+      <button className="hero-arrow" type="button" aria-label="Next banner" onClick={() => setActive(index => (index + 1) % slides.length)}>›</button>
+    </div>
   </section>;
 }
 
@@ -97,11 +122,51 @@ function CurrentProject() {
   </section>;
 }
 
-function About() {
-  return <section className="about-section">
-    <div className="about-image"><img src={`${site}/wp-content/uploads/2026/12/q4.jpg`} alt="" /></div>
-    <div className="about-copy"><h3>Building Spaces. Creating Lifestyles. Shaping Tomorrow.</h3><p>At Harble Constructors, we believe that exceptional spaces are more than just structures — they are the foundation of better living. We are a real estate development and construction company committed to creating thoughtfully designed residential spaces that bring together architectural excellence, superior construction quality and contemporary living. From identifying</p><a className="about-button" href={`${site}/welcome-to-our-company/`}>About Us</a></div>
-  </section>;
+function JointVenturesPage() {
+  return <main className="projects-page joint-ventures-page">
+    <section className="joint-ventures-form-section" aria-labelledby="joint-ventures-title">
+      <h1 id="joint-ventures-title">Joint Ventures</h1>
+      <form className="joint-ventures-form" onSubmit={event => event.preventDefault()}>
+        <label>Name *<input name="name" type="text" placeholder="Enter your name" autoComplete="name" required /></label>
+        <label>Phone Number *<input name="phone" type="tel" placeholder="Enter phone number" autoComplete="tel" required /></label>
+        <label>Email Id *<input name="email" type="email" placeholder="Enter email address" autoComplete="email" required /></label>
+        <label>Site Location *<input name="location" type="text" placeholder="Enter site location" required /></label>
+        <label className="joint-ventures-wide">Site Area *<input name="area" type="text" placeholder="Example: 2400 Sq. Ft. / 5 Grounds" required /></label>
+        <label className="joint-ventures-wide">Notes if any<textarea name="notes" placeholder="Enter additional details" rows="3" /></label>
+        <label className="joint-ventures-wide joint-ventures-date">Estimated Start Date *<select name="startDate" defaultValue="" required><option value="" disabled>Select estimated start date</option><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option><option>More than 12 months</option></select></label>
+        <button className="joint-ventures-submit" type="submit">Submit</button>
+      </form>
+    </section>
+  </main>;
+}
+
+function AboutPage() {
+  return <main className="projects-page company-page">
+    <section className="company-intro" aria-labelledby="about-title">
+      <div className="company-intro-image"><img src={`${site}/wp-content/uploads/2026/12/q4.jpg`} alt="Harble Constructors residential development" /></div>
+      <div className="company-intro-copy"><span className="company-eyebrow">ABOUT HARBLE CONSTRUCTORS</span><h1 id="about-title">Building Spaces. Creating Lifestyles. Shaping Tomorrow.</h1><p>At Harble Constructors, we believe that exceptional spaces are more than structures. They are the foundation of better living. We are a real estate development and construction company committed to creating thoughtfully designed residential spaces that bring together architectural excellence, superior construction quality and contemporary living.</p></div>
+    </section>
+    <section className="company-values" aria-label="Our vision, mission and philosophy">{cards.map(([, title, copy]) => <article key={title}><h2>{title}</h2><p>{copy}</p></article>)}</section>
+  </main>;
+}
+
+function ContactPage() {
+  const mapUrl = 'https://maps.google.com/maps?q=2%20Giri%20Road%2C%20T%20Nagar%2C%20Chennai%20600017%2C%20Tamil%20Nadu%2C%20India&output=embed';
+  return <main className="projects-page company-page contact-page">
+    <h1 className="contact-page-title">Contact Us</h1>
+    <section className="contact-layout" aria-label="Contact information and office location">
+      <div className="contact-panel">
+        <h2>GET IN TOUCH</h2>
+        <p className="contact-panel-intro">We would love to hear from you. Contact Harble Constructors to discuss your property development, construction and joint venture requirements.</p>
+        <div className="contact-detail"><span className="contact-detail-icon" aria-hidden="true">☎</span><div><h3>Phone</h3><a href="tel:+918682856238">+91 8682856238</a></div></div>
+        <div className="contact-detail"><span className="contact-detail-icon" aria-hidden="true">✉</span><div><h3>Email Address</h3><a href="mailto:harbleconstructors@gmail.com">harbleconstructors@gmail.com</a></div></div>
+        <div className="contact-detail"><span className="contact-detail-icon" aria-hidden="true">⌂</span><div><h3>Office Address</h3><address>2 Giri Road, T Nagar,<br />Chennai 600017,<br />Tamil Nadu, India.</address></div></div>
+        <div className="contact-detail"><span className="contact-detail-icon" aria-hidden="true">◎</span><div><h3>Website</h3><a href="https://www.harbleconstructors.com" target="_blank" rel="noreferrer">www.harbleconstructors.com</a></div></div>
+        <a className="contact-whatsapp" href="https://wa.me/918682856238" target="_blank" rel="noreferrer">Contact via WhatsApp</a>
+      </div>
+      <div className="contact-map"><iframe title="Map to Harble Constructors, 2 Giri Road, T Nagar, Chennai" src={mapUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /></div>
+    </section>
+  </main>;
 }
 
 const cards = [
@@ -112,6 +177,7 @@ const cards = [
 
 function ProjectsAndValues() {
   return <>
+    <CurrentProject />
     <section className="projects" aria-labelledby="projects-title">
       <div className="projects-heading">
         <h2 id="projects-title">Completed Projects</h2>
@@ -130,7 +196,7 @@ function ProjectsAndValues() {
 
 const services = [
   { name: 'Pile Foundation', subtitle: 'Tractor Piling & Manual Piling', image: 'foundation.jpg', icon: 'foundation' },
-  { name: 'Project Management Consultancy (PMC)', subtitle: '', image: 'management.jpg', icon: 'management' },
+  { name: 'Project Management Consultancy', subtitle: '', image: 'management.jpg', icon: 'management' },
   { name: 'Interior Design', subtitle: 'Residential & Office Interiors', image: 'interior.jpg', icon: 'interior' },
 ];
 
@@ -150,7 +216,7 @@ function Services() {
         <img src={`/images/services/${service.image}`} alt="" loading="lazy" />
         <div className="service-caption">
           <span className="service-icon"><ServiceIcon type={service.icon} /></span>
-          <div><h3>{service.name}</h3>{service.subtitle && <p>{service.subtitle}</p>}</div>
+          <div><h3>{service.icon === 'management' ? <>Project Management<br />Consultancy</> : service.name}</h3>{service.subtitle && <p>{service.subtitle}</p>}</div>
           <span className="service-arrow" aria-hidden="true">→</span>
         </div>
       </a>)}</div>
@@ -159,7 +225,7 @@ function Services() {
 }
 
 function Footer() {
-  return <footer className="harble-footer"><div className="footer-container"><div className="footer-grid"><div><h3>About Harble Constructors</h3><p>Harble Constructors is a real estate development and construction company committed to creating thoughtfully designed residential spaces.</p><p>We focus on architectural excellence, superior construction quality and contemporary living.</p></div><div><h3>Quick Links</h3><ul><li><a href={`${site}/`}>Home</a></li><li><a href={`${site}/about-us/`}>About Us</a></li><li><a href={`${site}/services/`}>Our Services</a></li><li><a href="#/projects">Completed Projects</a></li><li><a href={`${site}/contact-us/`}>Contact Us</a></li></ul></div><div><h3>Our Services</h3><ul>{['Residential Development', 'Architectural Design', 'Building Construction', 'Interior Detailing', 'Property Development'].map(item => <li key={item}><a href={`${site}/services/`}>{item}</a></li>)}</ul></div><div className="footer-contact"><h3>Contact Us</h3><p>Looking to build your dream home or explore a real estate development opportunity?</p><p>Get in touch with our team to discuss your requirements and take the next step.</p><a className="footer-cta" href={`${site}/contact-us/`}>Get In Touch</a></div></div><div className="footer-bottom"><p>© 2026 Harble Constructor. All Rights Reserved.</p></div></div></footer>;
+  return <footer className="harble-footer"><div className="footer-container"><div className="footer-grid"><div><h3>About Harble Constructors</h3><p>Harble Constructors is a real estate development and construction company committed to creating thoughtfully designed residential spaces.</p><p>We focus on architectural excellence, superior construction quality and contemporary living.</p></div><div><h3>Quick Links</h3><ul><li><a href="#/">Home</a></li><li><a href="#/projects">Projects</a></li><li><a href="#/services">Services</a></li><li><a href="#/joint-ventures">Joint Ventures</a></li><li><a href="#/about-us">About Us</a></li><li><a href="#/contact-us">Contact Us</a></li></ul></div><div><h3>Our Services</h3><ul>{['Residential Development', 'Building Construction', 'Pile Foundation', 'Project Management Consultancy', 'Interior Design'].map(item => <li key={item}><a href={item === 'Pile Foundation' ? '#/services/pile-foundation' : item === 'Project Management Consultancy' ? '#/services/project-management' : item === 'Interior Design' ? '#/services/interior-design' : `${site}/services/`}>{item}</a></li>)}</ul></div><div className="footer-contact"><h3>Contact Us</h3><p>Looking to build your dream home or explore a real estate development opportunity?</p><p>Get in touch with our team to discuss your requirements and take the next step.</p><a className="footer-cta" href={`${site}/contact-us/`}>Get In Touch</a></div></div><div className="footer-bottom"><p>© 2026 Harble Constructor. All Rights Reserved.</p></div></div></footer>;
 }
 
 function App() {
@@ -172,14 +238,20 @@ function App() {
   const project = completedProjects.find(item => route === `#/projects/${item.slug}`)
     || ongoingProjects.find(item => route === `#/current/${item.slug}`);
   const projectsPage = route === '#/projects';
+  const jointVenturesPage = route === '#/joint-ventures';
+  const aboutPage = route === '#/about-us';
+  const contactPage = route === '#/contact-us';
   const service = servicePages.find(item => route === `#/services/${item.slug}`);
   const servicesPage = route === '#/services';
-  return <><Header projectsActive={!!project || projectsPage} servicesActive={!!service || servicesPage} />
+  return <><Header projectsActive={!!project || projectsPage} servicesActive={!!service || servicesPage} activePage={jointVenturesPage ? 'Joint Ventures' : aboutPage ? 'About Us' : contactPage ? 'Contact Us' : undefined} />
     {project ? <ProjectDetail key={project.slug} project={project} contactUrl={`${site}/contact-us/`} />
       : service ? <ServiceDetail key={service.slug} service={service} contactUrl={`${site}/contact-us/`} />
+      : jointVenturesPage ? <JointVenturesPage />
+      : aboutPage ? <AboutPage />
+      : contactPage ? <ContactPage />
       : servicesPage ? <main className="projects-page"><Services /></main>
       : projectsPage ? <main className="projects-page"><ProjectsAndValues /></main>
-      : <main><section className="hero"><video autoPlay muted playsInline src={`${site}/wp-content/uploads/2026/12/vidssave.com-Skyscraper-Building-City-Urban-4K-Free-HD-Stock-Footage-No-Copyright-Skyscryscraper-Building-sky-720P.mp4`} /></section><CurrentProject /><ProjectsAndValues /><Services /></main>}
+      : <main><HomeHero /><CurrentProject /><ProjectsAndValues /><Services /></main>}
     {!project && !service && <Footer />}</>;
 }
 
