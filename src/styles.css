@@ -829,6 +829,7 @@ body { padding-top: 68px; }
 .joint-ventures-form input::placeholder, .joint-ventures-form textarea::placeholder { color: #a5a5a5; opacity: 1; }
 .joint-ventures-form input:focus, .joint-ventures-form textarea:focus, .joint-ventures-form select:focus { outline: 2px solid rgba(7,53,104,.16); border-color: #073568; }
 .joint-ventures-wide, .joint-ventures-submit { grid-column: 1 / -1; }
+.joint-ventures-submit { width: min(320px, 100%); justify-self: center; }
 .joint-ventures-submit { min-height: 62px; margin-top: -14px; border: 0; border-radius: 4px; background: #073568; color: #fff; font-size: 17px; font-weight: 700; cursor: pointer; transition: background .2s; }
 .joint-ventures-submit:hover { background: #0d477f; }
 @media (max-width: 620px) {
