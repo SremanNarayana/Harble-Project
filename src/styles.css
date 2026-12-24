@@ -810,7 +810,7 @@ body { padding-top: 68px; }
   }
 }
 
-.logo-box { width: 125px; height: 96px; padding: 8px; }
+.logo-box { width: 125px; height: 68px; padding: 6px; }
 .site-header.is-scrolled .logo-box { width: 85px; height: 60px; padding: 5px; }
 @media (max-width: 850px) {
   .logo-box { width: 74px; height: 56px; padding: 4px; }
@@ -864,3 +864,7 @@ body { padding-top: 68px; }
 .contact-map { min-height: 540px; overflow: hidden; border: 1px solid #d9e0e8; border-radius: 12px; background: #e8edf2; }
 .contact-map iframe { display: block; width: 100%; height: 100%; min-height: 540px; border: 0; }
 @media (max-width: 700px) { .contact-layout { grid-template-columns: 1fr; width: calc(100% - 32px); } .contact-page-title { width: calc(100% - 32px); margin-bottom: 32px; } .contact-panel { padding: 28px 22px; } .contact-map, .contact-map iframe { min-height: 360px; } .company-intro { grid-template-columns: 1fr; } .company-intro-image { height: 240px; padding: 20px; } .company-values { grid-template-columns: 1fr; margin-top: 32px; } .contact-page-card { align-items: flex-start; flex-wrap: wrap; padding: 22px; } .contact-page-call { margin-left: 74px; } }
+
+.service-enquiry-page .joint-ventures-form-section { padding-top: 4px; }
+.service-enquiry-page .joint-ventures-form-section h1 { margin-top: 10px; }
+.service-enquiry-note { grid-column: 1 / -1; margin: -8px 0 0; color: #68737b; font-size: 13px; line-height: 1.5; text-align: center; }

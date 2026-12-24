@@ -5,8 +5,6 @@ import { completedProjects, ongoingProjects, projectImage } from './projectDetai
 import ProjectDetail from './ProjectDetail';
 import ServiceDetail, { servicePages } from './ServiceDetail';
 
-const site = 'https://exquisite-lightyellow-chinchilla-13.hostingersite.com';
-
 const Arrow = () => <span className="arrow" aria-hidden="true">→</span>;
 
 function VisionIcon({ type }) {
@@ -42,7 +40,7 @@ function Header({ projectsActive, servicesActive, activePage }) {
     <div className="propleaf-header">
       <div className="header-inner">
         <a className="logo-box" href="#/" aria-label="Harble Constructor home">
-          <img src={`${site}/wp-content/uploads/2026/12/cropped-logo.png`} alt="Harble Constructor" />
+          <img src="/images/harble-logo.png" alt="Harble Constructor" />
         </a>
         <div className="navigation-area">
           <button className="mobile-toggle" type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="primary-menu" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}>
@@ -62,7 +60,7 @@ function Header({ projectsActive, servicesActive, activePage }) {
 function ContactStrip() {
   return <section className="contact-strip">
     <div className="contact-number"><span className="phone" aria-hidden="true">☎</span><a href="tel:+918682856238">+91 86828 56238</a></div>
-    <div className="contact-copy"><p>Looking for a reliable construction partner for your next project? Harble Constructors is here to help turn your ideas into reality. Whether you are planning a new construction project or need expert guidance, our team is ready to assist you.</p><a className="contact-button" href={`${site}/contact-us/`}>CONTACT US NOW <Arrow /></a></div>
+    <div className="contact-copy"><p>Looking for a reliable construction partner for your next project? Harble Constructors is here to help turn your ideas into reality. Whether you are planning a new construction project or need expert guidance, our team is ready to assist you.</p><a className="contact-button" href="#/contact-us">CONTACT US NOW <Arrow /></a></div>
   </section>;
 }
 
@@ -143,10 +141,29 @@ function JointVenturesPage() {
 function AboutPage() {
   return <main className="projects-page company-page">
     <section className="company-intro" aria-labelledby="about-title">
-      <div className="company-intro-image"><img src={`${site}/wp-content/uploads/2026/12/q4.jpg`} alt="Harble Constructors residential development" /></div>
+      <div className="company-intro-image"><img src="/images/about-harble.jpg" alt="Harble Constructors residential development" /></div>
       <div className="company-intro-copy"><span className="company-eyebrow">ABOUT HARBLE CONSTRUCTORS</span><h1 id="about-title">Building Spaces. Creating Lifestyles. Shaping Tomorrow.</h1><p>At Harble Constructors, we believe that exceptional spaces are more than structures. They are the foundation of better living. We are a real estate development and construction company committed to creating thoughtfully designed residential spaces that bring together architectural excellence, superior construction quality and contemporary living.</p></div>
     </section>
     <section className="company-values" aria-label="Our vision, mission and philosophy">{cards.map(([, title, copy]) => <article key={title}><h2>{title}</h2><p>{copy}</p></article>)}</section>
+  </main>;
+}
+
+function ServiceEnquiryPage({ service }) {
+  return <main className="projects-page joint-ventures-page service-enquiry-page">
+    <section className="joint-ventures-form-section" aria-labelledby="service-enquiry-title">
+      <span className="company-eyebrow">SERVICE ENQUIRY</span>
+      <h1 id="service-enquiry-title">{service.name}</h1>
+      <form className="joint-ventures-form" onSubmit={event => event.preventDefault()}>
+        <label>Name *<input name="name" type="text" placeholder="Enter your name" autoComplete="name" required /></label>
+        <label>Phone Number *<input name="phone" type="tel" placeholder="Enter phone number" autoComplete="tel" required /></label>
+        <label>Email Id *<input name="email" type="email" placeholder="Enter email address" autoComplete="email" required /></label>
+        <label>Site Location *<input name="location" type="text" placeholder="Enter site location" required /></label>
+        <label className="joint-ventures-wide">Notes if any<textarea name="notes" placeholder="Enter additional details" rows="3" /></label>
+        <label className="joint-ventures-wide joint-ventures-date">Estimated Start Date *<select name="startDate" defaultValue="" required><option value="" disabled>Select estimated start date</option><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option><option>More than 12 months</option></select></label>
+        <button className="joint-ventures-submit" type="submit">Submit Enquiry</button>
+        <p className="service-enquiry-note">Enquiry submission is not connected yet. Please call +91 86828 56238 to send your request.</p>
+      </form>
+    </section>
   </main>;
 }
 
@@ -225,7 +242,7 @@ function Services() {
 }
 
 function Footer() {
-  return <footer className="harble-footer"><div className="footer-container"><div className="footer-grid"><div><h3>About Harble Constructors</h3><p>Harble Constructors is a real estate development and construction company committed to creating thoughtfully designed residential spaces.</p><p>We focus on architectural excellence, superior construction quality and contemporary living.</p></div><div><h3>Quick Links</h3><ul><li><a href="#/">Home</a></li><li><a href="#/projects">Projects</a></li><li><a href="#/services">Services</a></li><li><a href="#/joint-ventures">Joint Ventures</a></li><li><a href="#/about-us">About Us</a></li><li><a href="#/contact-us">Contact Us</a></li></ul></div><div><h3>Our Services</h3><ul>{['Residential Development', 'Building Construction', 'Pile Foundation', 'Project Management Consultancy', 'Interior Design'].map(item => <li key={item}><a href={item === 'Pile Foundation' ? '#/services/pile-foundation' : item === 'Project Management Consultancy' ? '#/services/project-management' : item === 'Interior Design' ? '#/services/interior-design' : `${site}/services/`}>{item}</a></li>)}</ul></div><div className="footer-contact"><h3>Contact Us</h3><p>Looking to build your dream home or explore a real estate development opportunity?</p><p>Get in touch with our team to discuss your requirements and take the next step.</p><a className="footer-cta" href={`${site}/contact-us/`}>Get In Touch</a></div></div><div className="footer-bottom"><p>© 2026 Harble Constructor. All Rights Reserved.</p></div></div></footer>;
+  return <footer className="harble-footer"><div className="footer-container"><div className="footer-grid"><div><h3>About Harble Constructors</h3><p>Harble Constructors is a real estate development and construction company committed to creating thoughtfully designed residential spaces.</p><p>We focus on architectural excellence, superior construction quality and contemporary living.</p></div><div><h3>Quick Links</h3><ul><li><a href="#/">Home</a></li><li><a href="#/projects">Projects</a></li><li><a href="#/services">Services</a></li><li><a href="#/joint-ventures">Joint Ventures</a></li><li><a href="#/about-us">About Us</a></li><li><a href="#/contact-us">Contact Us</a></li></ul></div><div><h3>Our Services</h3><ul>{['Residential Development', 'Building Construction', 'Pile Foundation', 'Project Management Consultancy', 'Interior Design'].map(item => <li key={item}><a href={item === 'Pile Foundation' ? '#/services/pile-foundation' : item === 'Project Management Consultancy' ? '#/services/project-management' : item === 'Interior Design' ? '#/services/interior-design' : '#/services'}>{item}</a></li>)}</ul></div><div className="footer-contact"><h3>Contact Us</h3><p>Looking to build your dream home or explore a real estate development opportunity?</p><p>Get in touch with our team to discuss your requirements and take the next step.</p><a className="footer-cta" href="#/contact-us">Get In Touch</a></div></div><div className="footer-bottom"><p>© 2026 Harble Constructor. All Rights Reserved.</p></div></div></footer>;
 }
 
 function App() {
@@ -242,10 +259,12 @@ function App() {
   const aboutPage = route === '#/about-us';
   const contactPage = route === '#/contact-us';
   const service = servicePages.find(item => route === `#/services/${item.slug}`);
+  const enquiryService = servicePages.find(item => route === `#/enquire/${item.slug}`);
   const servicesPage = route === '#/services';
-  return <><Header projectsActive={!!project || projectsPage} servicesActive={!!service || servicesPage} activePage={jointVenturesPage ? 'Joint Ventures' : aboutPage ? 'About Us' : contactPage ? 'Contact Us' : undefined} />
-    {project ? <ProjectDetail key={project.slug} project={project} contactUrl={`${site}/contact-us/`} />
-      : service ? <ServiceDetail key={service.slug} service={service} contactUrl={`${site}/contact-us/`} />
+  return <><Header projectsActive={!!project || projectsPage} servicesActive={!!service || servicesPage} activePage={jointVenturesPage ? 'Joint Ventures' : aboutPage ? 'About Us' : contactPage ? 'Contact Us' : enquiryService ? 'Services' : undefined} />
+    {project ? <ProjectDetail key={project.slug} project={project} contactUrl="#/contact-us" />
+      : service ? <ServiceDetail key={service.slug} service={service} contactUrl={`#/enquire/${service.slug}`} />
+      : enquiryService ? <ServiceEnquiryPage key={enquiryService.slug} service={enquiryService} />
       : jointVenturesPage ? <JointVenturesPage />
       : aboutPage ? <AboutPage />
       : contactPage ? <ContactPage />
