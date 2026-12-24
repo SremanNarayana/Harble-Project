@@ -233,7 +233,7 @@ a { color: inherit; }
 
 .project-tile-link { display: block; color: inherit; text-decoration: none; }
 .project-tile-link:focus-visible, .detail-page button:focus-visible { outline: 3px solid #d09b42; outline-offset: 3px; }
-.projects-page { min-height: 65vh; padding: 32px 0; }
+.projects-page { min-height: 65vh; padding: 56px 0 32px; }
 .detail-page { background: #f5f3f0; color: #172d3e; }
 .detail-container { width: min(1450px, calc(100% - 64px)); margin: auto; padding: 24px 0 48px; }
 .breadcrumbs { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; font-size: 13px; }
@@ -289,7 +289,7 @@ a { color: inherit; }
   grid-template-rows: auto minmax(0, 1.15fr) minmax(0, 1fr);
   gap: 16px;
 }
-.detail-page .breadcrumbs { margin: 0; }
+.detail-page .breadcrumbs { margin: 0; padding-left: 145px; }
 .detail-page .detail-intro { min-height: 0; grid-template-columns: 1fr 1.05fr; gap: 32px; }
 .detail-copy h1 { margin: 8px 0 4px; font-size: clamp(30px, 3.5vw, 54px); }
 .detail-location { margin: 6px 0 12px; }
@@ -609,7 +609,7 @@ body { padding-top: 68px; }
 
 .service-detail-page { background: #f7f4f0; color: #173246; }
 .service-detail-inner { width: min(1200px, calc(100% - 48px)); margin: auto; padding: 18px 0 34px; }
-.service-detail-inner .breadcrumbs { margin-bottom: 18px; }
+.service-detail-inner .breadcrumbs { margin-bottom: 18px; padding-left: 145px; }
 .service-detail-hero { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: clamp(24px, 4vw, 60px); }
 .service-detail-hero h1 { margin: 12px 0 8px; color: #10395b; font-size: clamp(32px, 4vw, 60px); line-height: 1.06; }
 .service-detail-hero h1.service-management-title { font-size: clamp(30px, 3.5vw, 48px); }
@@ -810,14 +810,14 @@ body { padding-top: 68px; }
   }
 }
 
-.logo-box { width: 125px; height: 68px; padding: 6px; }
+.logo-box { width: 125px; height: 96px; padding: 8px; }
 .site-header.is-scrolled .logo-box { width: 85px; height: 60px; padding: 5px; }
 @media (max-width: 850px) {
   .logo-box { width: 74px; height: 56px; padding: 4px; }
   .site-header.is-scrolled .logo-box { width: 64px; height: 52px; padding: 4px; }
 }
 
-.joint-ventures-page { min-height: calc(100vh - 124px); padding: 38px 0 48px; background: #fff; }
+.joint-ventures-page { min-height: calc(100vh - 124px); padding: 56px 0 48px; background: #fff; }
 .joint-ventures-form-section { width: min(850px, calc(100% - 40px)); margin: 0 auto; }
 .joint-ventures-form-section h1 { margin: 0 0 54px; color: #073568; font-size: clamp(30px, 4vw, 40px); line-height: 1.2; }
 .joint-ventures-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
@@ -832,13 +832,13 @@ body { padding-top: 68px; }
 .joint-ventures-submit { min-height: 62px; margin-top: -14px; border: 0; border-radius: 4px; background: #073568; color: #fff; font-size: 17px; font-weight: 700; cursor: pointer; transition: background .2s; }
 .joint-ventures-submit:hover { background: #0d477f; }
 @media (max-width: 620px) {
-  .joint-ventures-page { padding-top: 28px; }
+  .joint-ventures-page { padding-top: 48px; }
   .joint-ventures-form-section h1 { margin-bottom: 32px; }
   .joint-ventures-form { grid-template-columns: 1fr; gap: 22px; }
   .joint-ventures-wide, .joint-ventures-submit { grid-column: auto; }
 }
 
-.company-page { min-height: calc(100vh - 124px); padding: clamp(32px, 5vw, 64px) 0; }
+.company-page { min-height: calc(100vh - 124px); padding: 56px 0; }
 .company-intro { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(28px, 5vw, 72px); width: min(1140px, calc(100% - 48px)); margin: 0 auto; }
 .company-intro-image { display: grid; place-items: center; height: clamp(280px, 32vw, 400px); overflow: hidden; padding: clamp(18px, 3vw, 42px); border-radius: 10px; background: #fff; }
 .company-intro-image img { display: block; width: 100%; height: 100%; max-height: none; object-fit: contain; object-position: center; }
