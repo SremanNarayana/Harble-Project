@@ -40,7 +40,7 @@ export const ongoingProjects = [
     description: 'Discover a more exclusive way of living at ONE GRANDE, an intimate residential address in Ayanambakkam. With a single residence on each floor across three levels, it brings together personal space, a connected neighbourhood and convenient access to Aachi Global School and other prominent educational institutions.',
     highlights: ['Three exclusive homes', 'One home per floor', 'Desirable Ayanambakkam location', 'Close to Aachi Global School', 'Reputed schools nearby', 'Connected urban living'],
     facts: ['3 exclusive homes', 'One home per floor', 'Ayanambakkam'],
-    assets: ['one-grande-1.jpg', 'one-grande-2.jpg', 'one-grande-3.jpg'],
-    photos: [0, 1, 2], plans: [],
+    assets: ['one-grande-1.jpg', 'one-grande-2.jpg', 'one-grande-3.jpg', 'one-grande-typical-floor-plan.jpg', 'one-grande-stilt-floor-plan.jpg'],
+    photos: [0, 1, 2], plans: [3, 4],
   },
 ];

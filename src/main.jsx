@@ -6,7 +6,7 @@ import ProjectDetail from './ProjectDetail';
 import ServiceDetail, { servicePages } from './ServiceDetail';
 
 const Arrow = () => <span className="arrow" aria-hidden="true">→</span>;
-const enquiryRecipient = 'Harbleconstructors@gmail.com';
+const enquiryRecipient = 'harbleconstructors@gmail.com';
 
 function sendEnquiryEmail(event, subject, fieldLabels) {
   event.preventDefault();
