@@ -70,15 +70,14 @@ function HomeHero() {
     { src: '/images/harble-banner.jpg', alt: 'Harble Constructors developing landmarks for modern living', href: '#/projects' },
   ];
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = window.setInterval(() => setActive(index => (index + 1) % slides.length), 6000);
     return () => window.clearInterval(timer);
-  }, [paused]);
+  }, []);
 
-  return <section className="hero hero-slider" aria-label="Featured projects" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+  return <section className="hero hero-slider" aria-label="Featured projects">
     {slides.map((slide, index) => <a key={slide.src} className={`hero-slide ${index === active ? 'is-active' : ''}`} href={slide.href} aria-label={`Explore ${index === 0 ? 'Yaazh' : 'Harble projects'}`} aria-hidden={index !== active} tabIndex={index === active ? 0 : -1}><img src={slide.src} alt={slide.alt} /></a>) }
     <div className="hero-shade" aria-hidden="true" />
     <div className="hero-controls">
