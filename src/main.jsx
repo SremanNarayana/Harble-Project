@@ -6,6 +6,20 @@ import ProjectDetail from './ProjectDetail';
 import ServiceDetail, { servicePages } from './ServiceDetail';
 
 const Arrow = () => <span className="arrow" aria-hidden="true">→</span>;
+const enquiryRecipient = 'Harbleconstructors@gmail.com';
+
+function sendEnquiryEmail(event, subject, fieldLabels) {
+  event.preventDefault();
+  const formData = new FormData(event.currentTarget);
+  const body = fieldLabels.map(([key, label]) => `${label}: ${formData.get(key) || '—'}`).join('\n');
+  const composeUrl = new URL('https://mail.google.com/mail/');
+  composeUrl.searchParams.set('view', 'cm');
+  composeUrl.searchParams.set('fs', '1');
+  composeUrl.searchParams.set('to', enquiryRecipient);
+  composeUrl.searchParams.set('su', subject);
+  composeUrl.searchParams.set('body', body);
+  window.location.assign(composeUrl.toString());
+}
 
 function VisionIcon({ type }) {
   if (type === 'vision') return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>;
@@ -123,7 +137,10 @@ function JointVenturesPage() {
   return <main className="projects-page joint-ventures-page">
     <section className="joint-ventures-form-section" aria-labelledby="joint-ventures-title">
       <h1 id="joint-ventures-title">Joint Ventures</h1>
-      <form className="joint-ventures-form" onSubmit={event => event.preventDefault()}>
+      <form className="joint-ventures-form" onSubmit={event => sendEnquiryEmail(event, 'Joint Venture Enquiry', [
+        ['name', 'Name'], ['phone', 'Phone Number'], ['email', 'Email Address'], ['location', 'Site Location'],
+        ['area', 'Site Area'], ['notes', 'Notes'], ['startDate', 'Estimated Start Date'],
+      ])}>
         <label>Name *<input name="name" type="text" placeholder="Enter your name" autoComplete="name" required /></label>
         <label>Phone Number *<input name="phone" type="tel" placeholder="Enter phone number" autoComplete="tel" required /></label>
         <label>Email Id *<input name="email" type="email" placeholder="Enter email address" autoComplete="email" required /></label>
@@ -132,6 +149,7 @@ function JointVenturesPage() {
         <label className="joint-ventures-wide">Notes if any<textarea name="notes" placeholder="Enter additional details" rows="3" /></label>
         <label className="joint-ventures-wide joint-ventures-date">Estimated Start Date *<select name="startDate" defaultValue="" required><option value="" disabled>Select estimated start date</option><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option><option>More than 12 months</option></select></label>
         <button className="joint-ventures-submit" type="submit">Submit</button>
+        <p className="service-enquiry-note">Gmail will open with your enquiry addressed to {enquiryRecipient}. Review it and press Send.</p>
       </form>
     </section>
   </main>;
@@ -152,7 +170,11 @@ function ServiceEnquiryPage({ service }) {
     <section className="joint-ventures-form-section" aria-labelledby="service-enquiry-title">
       <span className="company-eyebrow">SERVICE ENQUIRY</span>
       <h1 id="service-enquiry-title">{service.name}</h1>
-      <form className="joint-ventures-form" onSubmit={event => event.preventDefault()}>
+      <form className="joint-ventures-form" onSubmit={event => sendEnquiryEmail(event, `Service Enquiry - ${service.name}`, [
+        ['service', 'Service'], ['name', 'Name'], ['phone', 'Phone Number'], ['email', 'Email Address'],
+        ['location', 'Site Location'], ['notes', 'Notes'], ['startDate', 'Estimated Start Date'],
+      ])}>
+        <input type="hidden" name="service" value={service.name} />
         <label>Name *<input name="name" type="text" placeholder="Enter your name" autoComplete="name" required /></label>
         <label>Phone Number *<input name="phone" type="tel" placeholder="Enter phone number" autoComplete="tel" required /></label>
         <label>Email Id *<input name="email" type="email" placeholder="Enter email address" autoComplete="email" required /></label>
@@ -160,7 +182,7 @@ function ServiceEnquiryPage({ service }) {
         <label className="joint-ventures-wide">Notes if any<textarea name="notes" placeholder="Enter additional details" rows="3" /></label>
         <label className="joint-ventures-wide joint-ventures-date">Estimated Start Date *<select name="startDate" defaultValue="" required><option value="" disabled>Select estimated start date</option><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option><option>More than 12 months</option></select></label>
         <button className="joint-ventures-submit" type="submit">Submit Enquiry</button>
-        <p className="service-enquiry-note">Enquiry submission is not connected yet. Please call +91 86828 56238 to send your request.</p>
+        <p className="service-enquiry-note">Gmail will open with your enquiry addressed to {enquiryRecipient}. Review it and press Send.</p>
       </form>
     </section>
   </main>;
