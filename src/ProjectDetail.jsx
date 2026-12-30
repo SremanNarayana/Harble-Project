@@ -11,7 +11,7 @@ function DetailSlider({ project, images, label, onOpen }) {
     const timer = window.setInterval(() => setIndex(i => (i + 1) % count), 4500);
     return () => window.clearInterval(timer);
   }, [paused, count, index]);
-  return <div className={`detail-slider ${label === 'Floor plan' ? 'floor-plan-slider' : ''}`} aria-label={label} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
+  return <div className={`detail-slider ${label === 'Floor plan' ? 'floor-plan-slider' : label === 'Project photo' ? 'project-photo-slider' : ''}`} aria-label={label} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
     onFocus={event => { if (!event.currentTarget.contains(event.relatedTarget)) setPaused(true); }}
     onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false); }}>
     <div className="detail-slide-images">

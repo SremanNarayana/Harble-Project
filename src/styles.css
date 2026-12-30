@@ -869,3 +869,27 @@ body { padding-top: 68px; }
 .service-enquiry-page .joint-ventures-form-section { padding-top: 4px; }
 .service-enquiry-page .joint-ventures-form-section h1 { margin-top: 10px; }
 .service-enquiry-note { grid-column: 1 / -1; margin: -8px 0 0; color: #68737b; font-size: 13px; line-height: 1.5; text-align: center; }
+
+.project-photo-slider .detail-slide-images { background: transparent; }
+.project-photo-slider .detail-slide-images img { object-fit: cover; }
+
+.project-photo-slider .detail-slide-images img.visible {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.detail-page .project-photo-slider .detail-slide-images { overflow: hidden; }
+.detail-page .project-photo-slider .detail-slide-images img.visible {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+}
